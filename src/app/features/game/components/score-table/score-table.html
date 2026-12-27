@@ -7,7 +7,12 @@
         </th>
 
         @for (player of players(); track player.id) {
-          <th class="sticky top-0 z-20 bg-[#172B35] px-3 py-3 text-[#E8DFC9]">
+          <th
+            class="sticky top-0 z-20 px-3 py-3 text-[#E8DFC9]"
+            [class.bg-[#D7AD57]/20]="isStartingPlayer(1, player.id)"
+            [class.bg-[#172B35]]="!isStartingPlayer(1, player.id)"
+            [class.text-[#D7AD57]]="isStartingPlayer(1, player.id)"
+          >
             {{ player.name }}
           </th>
         }
@@ -22,15 +27,35 @@
           </th>
 
           @for (player of players(); track player.id) {
-            <td class="px-2 py-2">
+            <td
+              class="px-2 py-2"
+              [class.bg-[#D7AD57]/10]="isStartingPlayer(round.number, player.id)"
+              [class.border-x]="isStartingPlayer(round.number, player.id)"
+              [class.border-[#D7AD57]/50]="isStartingPlayer(round.number, player.id)"
+            >
               <input
                 type="number"
+                step="10"
+                inputmode="numeric"
                 [value]="getScore(round, player.id) ?? ''"
-                (input)="onScoreInput(round.number, player.id, $event)"
+                (input)="onScoreInput()"
+                (blur)="onScoreBlur(round.number, player.id, $event)"
                 class="w-16 rounded-md border border-[#244854] bg-[#244854] px-2 py-2 text-center text-[#E8DFC9] outline-none focus:border-[#D7AD57]"
                 [attr.aria-label]="'Score de ' + player.name + ', manche ' + round.number"
                 [readonly]="readOnly()"
               />
+            </td>
+          }
+        </tr>
+
+        <tr class="border-b border-[#244854]/50 bg-[#244854]/30">
+          <th class="sticky left-0 bg-[#172B35] px-3 py-2 text-left text-xs text-[#D7AD57]">
+            Total M{{round.number}}
+          </th>
+
+          @for (player of players(); track player.id) {
+            <td class="px-2 py-2 text-sm font-semibold text-[#D7AD57]">
+              {{ getCumulativeScore(round.number, player.id) }}
             </td>
           }
         </tr>

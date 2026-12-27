@@ -10,6 +10,7 @@ export interface Game {
   status: GameStatus;
   roundCount: 10;
   players: Player[];
+  startingPlayerId?: string;
   rounds: Round[];
   winnerId: string | null;
 }

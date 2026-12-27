@@ -15,11 +15,18 @@ export class GameService {
   private readonly gamesState = signal<Game[]>(this.storage.getGames());
   readonly games = this.gamesState.asReadonly();
 
-  createGame(playerNames: string[]): Game | null {
+  createGame(playerNames: string[], startingPlayerIndex = 0): Game | null {
     const roundCount = 10;
     const names = playerNames.map((name) => name.trim());
 
-    if (names.length < 2 || names.length > 8 || names.some((name) => name.length === 0)) {
+    if (
+      names.length < 2 || 
+      names.length > 8 || 
+      names.some((name) => name.length === 0) || 
+      !Number.isInteger(startingPlayerIndex) ||
+      startingPlayerIndex < 0 ||
+      startingPlayerIndex >= names.length
+    ) {
       return null;
     }
 
@@ -52,6 +59,7 @@ export class GameService {
       status: 'in-progress',
       roundCount,
       players,
+      startingPlayerId: players[startingPlayerIndex].id,
       rounds,
       winnerId: null,
     };
@@ -80,6 +88,16 @@ export class GameService {
     }
 
     const playerIds = new Set(game.players.map((player) => player.id));
+
+    if (
+      round.scores.some(
+        (score) =>
+          score.points !== null &&
+          (!Number.isFinite(score.points) || score.points % 10 !== 0),
+      )
+    ) {
+      return false;
+    }
 
     if (
       round.scores.length !== game.players.length ||

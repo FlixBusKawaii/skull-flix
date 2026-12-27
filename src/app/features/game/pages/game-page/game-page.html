@@ -67,6 +67,7 @@
         [players]="currentGame.players"
         [rounds]="currentGame.rounds"
         [totals]="totals()"
+        [startingPlayerId]="currentGame.startingPlayerId"
         [readOnly]="currentGame.status === 'completed'"
         (scoreChange)="onScoreChange($event)"
       />
@@ -252,6 +253,29 @@
               + Ajouter un joueur
             </button>
           }
+        </div>
+
+        <div>
+          <label for="starting-player" class="mb-2 block text-sm font-medium text-[#E8DFC9]">
+            Premier joueur à jouer
+          </label>
+
+          <select
+            id="starting-player"
+            [value]="startingPlayerIndex()"
+            (change)="startingPlayerIndex.set(+$any($event.target).value)"
+            class="w-full rounded-lg border border-[#244854] bg-[#244854] px-4 py-3 text-[#E8DFC9] outline-none focus:border-[#D7AD57]"
+          >
+            @for (player of playerNames(); track $index; let i = $index) {
+              <option [value]="i">
+                {{ player.trim() || 'Joueur ' + (i + 1) }}
+              </option>
+            }
+          </select>
+
+          <p class="mt-2 text-xs text-[#B8C7C9]">
+            Ce joueur commencera la première manche. Le tour passera ensuite au joueur suivant à chaque manche.
+          </p>
         </div>
 
         <button
