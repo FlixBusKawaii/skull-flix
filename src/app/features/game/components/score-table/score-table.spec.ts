@@ -59,6 +59,7 @@ describe('ScoreTable', () => {
 
     input.value = '-50';
     input.dispatchEvent(new Event('input'));
+    input.dispatchEvent(new Event('blur'));
 
     expect(emittedValues).toEqual([
       {

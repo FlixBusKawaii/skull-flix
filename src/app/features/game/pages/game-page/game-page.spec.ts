@@ -64,6 +64,7 @@ describe('GamePage', () => {
 
     firstInput.value = '120';
     firstInput.dispatchEvent(new Event('input'));
+    firstInput.dispatchEvent(new Event('blur'));
 
     fixture.detectChanges();
 
@@ -79,6 +80,7 @@ describe('GamePage', () => {
 
     firstInput.value = '0';
     firstInput.dispatchEvent(new Event('input'));
+    firstInput.dispatchEvent(new Event('blur'));
 
     fixture.detectChanges();
 
@@ -93,10 +95,12 @@ describe('GamePage', () => {
 
     firstInput.value = '120';
     firstInput.dispatchEvent(new Event('input'));
+    firstInput.dispatchEvent(new Event('blur'));
     fixture.detectChanges();
 
     firstInput.value = '';
     firstInput.dispatchEvent(new Event('input'));
+    firstInput.dispatchEvent(new Event('blur'));
     fixture.detectChanges();
 
     expect(firstInput.value).toBe('');
@@ -110,6 +114,7 @@ describe('GamePage', () => {
 
     firstInput.value = '150';
     firstInput.dispatchEvent(new Event('input'));
+    firstInput.dispatchEvent(new Event('blur'))
 
     const storedGames = JSON.parse(localStorage.getItem('skullflix_games_v1') ?? '[]');
 

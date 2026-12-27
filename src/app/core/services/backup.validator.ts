@@ -15,6 +15,13 @@ function isNullableNumber(value: unknown): value is number | null {
   return value === null || (typeof value === 'number' && Number.isFinite(value));
 }
 
+function isValidScore(value: unknown): value is number | null {
+  return (
+    value === null ||
+    (typeof value === 'number' && Number.isFinite(value) && value % 10 === 0)
+  );
+}
+
 function isPlayer(value: unknown): value is Player {
   return (
     isRecord(value) &&
@@ -34,7 +41,7 @@ function isPlayerRoundScore(value: unknown): value is PlayerRoundScore {
     isNullableNumber(value['tricks']) &&
     typeof value['bonus'] === 'number' &&
     Number.isFinite(value['bonus']) &&
-    isNullableNumber(value['points'])
+    isValidScore(value['points'])
   );
 }
 
@@ -71,6 +78,16 @@ function isGame(value: unknown): value is Game {
   const playerIds = players.map((player) => player.id);
 
   if (new Set(playerIds).size !== playerIds.length) return false;
+
+  const startingPlayerId = value['startingPlayerId'];
+
+  if (
+    startingPlayerId !== undefined &&
+    (typeof startingPlayerId !== 'string' ||
+      !playerIds.includes(startingPlayerId))
+  ) {
+    return false;
+  }
 
   const rounds = value['rounds'];
 

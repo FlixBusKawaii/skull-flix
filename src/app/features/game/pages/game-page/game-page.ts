@@ -19,6 +19,8 @@ export class GamePage {
 
   readonly playerNames = signal<string[]>(['', '']);
 
+  readonly startingPlayerIndex = signal(0);
+
   readonly showFinishConfirmation = signal(false);
   readonly showResultsModal = signal(false);
 
@@ -107,7 +109,15 @@ export class GamePage {
   removePlayer(index: number): void {
     if (this.playerNames().length <= 2) return;
 
-    this.playerNames.update((players) => players.filter((_, playerIndex) => playerIndex !== index));
+    this.playerNames.update((players) =>
+      players.filter((_, playerIndex) => playerIndex !== index),
+    );
+
+    this.startingPlayerIndex.update((currentIndex) => {
+      if (currentIndex === index) return 0;
+      if (currentIndex > index) return currentIndex - 1;
+      return currentIndex;
+    });
   }
 
   updatePlayerName(index: number, name: string): void {
@@ -117,7 +127,10 @@ export class GamePage {
   }
 
   createGame(): void {
-    const game = this.gameService.createGame(this.playerNames());
+    const game = this.gameService.createGame(
+      this.playerNames(),
+      this.startingPlayerIndex(),
+    );
 
     if (!game) return;
 
