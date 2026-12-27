@@ -36,7 +36,6 @@
               <input
                 type="number"
                 step="10"
-                inputmode="numeric"
                 [value]="getScore(round, player.id) ?? ''"
                 (input)="onScoreInput()"
                 (blur)="onScoreBlur(round.number, player.id, $event)"
