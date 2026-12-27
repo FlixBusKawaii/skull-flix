@@ -29,9 +29,7 @@
           @for (player of players(); track player.id) {
             <td
               class="px-2 py-2"
-              [class.bg-[#D7AD57]/10]="isStartingPlayer(round.number, player.id)"
-              [class.border-x]="isStartingPlayer(round.number, player.id)"
-              [class.border-[#D7AD57]/50]="isStartingPlayer(round.number, player.id)"
+              [class.bg-[#B87B00]]="isStartingPlayer(round.number, player.id)"
             >
               <input
                 type="number"
@@ -48,12 +46,12 @@
         </tr>
 
         <tr class="border-b border-[#244854]/50 bg-[#244854]/30">
-          <th class="sticky left-0 bg-[#172B35] px-3 py-2 text-left text-xs text-[#D7AD57]">
+          <th class="sticky left-0 bg-[#172B35] px-3 py-2 text-left text-[#D7AD57]">
             Total M{{round.number}}
           </th>
 
           @for (player of players(); track player.id) {
-            <td class="px-2 py-2 text-sm font-semibold text-[#D7AD57]">
+            <td class="px-2 py-2 font-semibold text-[#D7AD57]">
               {{ getCumulativeScore(round.number, player.id) }}
             </td>
           }
